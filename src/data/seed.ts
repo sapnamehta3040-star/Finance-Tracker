@@ -26,12 +26,17 @@ export const TRAILING_365_DAY_DELTA = {
   netWorth: 230323,
 };
 
+// $91,536 = $7,628/mo average spend (ex. tuition & ATM) from your 16-month transaction
+// analysis (Jan 2025–Apr 2026, per your credit card strategy chat) annualized. Better than
+// a blind guess, but it's a blended average across ~16 months, not a clean per-calendar-year
+// figure, and excludes tuition/ATM withdrawals — still flagged as a placeholder until you
+// import the actual transactions.csv here for a verified, year-by-year number.
 export const SEED_FIRE_PROFILE: FireProfile = {
   currentAge: 25,
   targetAgeMin: 35,
   targetAgeMax: 40,
   swrPrimary: 0.04,
-  currentAnnualExpenseEstimate: 65000,
+  currentAnnualExpenseEstimate: 91536,
   expenseEstimateIsPlaceholder: true,
   expectedRealReturn: 0.07,
   includeIlliquidInFireNumber: true,
