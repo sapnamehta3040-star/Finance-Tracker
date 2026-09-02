@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useFinanceStore } from '../store/FinanceStore';
 import { Card, formatCurrency } from '../components/ui';
 import { currentPeriodKey, periodLabel } from '../lib/period';
@@ -5,7 +6,21 @@ import { SPEND_CATEGORY_LABELS, type CreditCard, type SpendCategory } from '../t
 import { CARD_ROUTING } from '../data/cardRouting';
 
 export default function CreditCards() {
-  const { creditCards, benefitUsages, recordBenefitUsage } = useFinanceStore();
+  const { creditCards, benefitUsages, recordBenefitUsage, updateCreditCards } = useFinanceStore();
+  const [newCardName, setNewCardName] = useState('');
+  const [newCardFee, setNewCardFee] = useState(0);
+
+  function removeCard(cardId: string) {
+    updateCreditCards(creditCards.filter((c) => c.id !== cardId));
+  }
+
+  function addCard() {
+    if (!newCardName.trim()) return;
+    const id = newCardName.trim().toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    updateCreditCards([...creditCards, { id, name: newCardName.trim(), annualFee: newCardFee, benefits: [] }]);
+    setNewCardName('');
+    setNewCardFee(0);
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -40,18 +55,28 @@ export default function CreditCards() {
                   {card.annualFee > 0 ? `${formatCurrency(card.annualFee)} annual fee` : 'No annual fee'}
                 </p>
               </div>
-              {card.annualFee > 0 && (
-                <div
-                  className="text-xs font-medium px-2 py-1 rounded-full"
-                  style={{
-                    background: feeJustified ? 'var(--positive)' : 'var(--surface-2)',
-                    color: feeJustified ? '#fff' : 'var(--text-muted)',
-                  }}
+              <div className="flex items-center gap-2">
+                {card.annualFee > 0 && (
+                  <div
+                    className="text-xs font-medium px-2 py-1 rounded-full"
+                    style={{
+                      background: feeJustified ? 'var(--positive)' : 'var(--surface-2)',
+                      color: feeJustified ? '#fff' : 'var(--text-muted)',
+                    }}
+                  >
+                    {formatCurrency(annualValueCaptured)} captured this year
+                    {feeJustified ? ' — fee justified' : ` (need ${formatCurrency(card.annualFee - annualValueCaptured)} more)`}
+                  </div>
+                )}
+                <button
+                  onClick={() => removeCard(card.id)}
+                  className="text-xs px-2 py-1 rounded-md"
+                  style={{ color: 'var(--negative)', background: 'var(--surface-2)' }}
+                  title="Cancelled this card? Remove it from tracking."
                 >
-                  {formatCurrency(annualValueCaptured)} captured this year
-                  {feeJustified ? ' — fee justified' : ` (need ${formatCurrency(card.annualFee - annualValueCaptured)} more)`}
-                </div>
-              )}
+                  Remove
+                </button>
+              </div>
             </div>
             <div className="flex flex-col gap-2">
               {card.benefits.map((benefit) => {
@@ -101,6 +126,47 @@ export default function CreditCards() {
           </Card>
         );
       })}
+
+      <Card>
+        <h2 className="font-semibold mb-2" style={{ color: 'var(--text)' }}>
+          Add a card
+        </h2>
+        <p className="text-sm mb-3" style={{ color: 'var(--text-muted)' }}>
+          Got a new card? Add it here, then tell Claude in chat what its benefits are so the
+          capture tracker and spend-routing table can be filled in.
+        </p>
+        <div className="flex items-end gap-3">
+          <label className="text-sm flex-1">
+            <div style={{ color: 'var(--text-muted)' }}>Card name</div>
+            <input
+              type="text"
+              value={newCardName}
+              onChange={(e) => setNewCardName(e.target.value)}
+              placeholder="e.g. Wells Fargo Active Cash"
+              className="mt-1 rounded-md border px-3 py-1.5 w-full"
+              style={{ borderColor: 'var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+            />
+          </label>
+          <label className="text-sm w-32">
+            <div style={{ color: 'var(--text-muted)' }}>Annual fee</div>
+            <input
+              type="number"
+              value={newCardFee}
+              onChange={(e) => setNewCardFee(Number(e.target.value))}
+              className="mt-1 rounded-md border px-3 py-1.5 w-full"
+              style={{ borderColor: 'var(--border)', background: 'var(--surface-2)', color: 'var(--text)' }}
+            />
+          </label>
+          <button
+            onClick={addCard}
+            disabled={!newCardName.trim()}
+            className="rounded-md px-4 py-2 text-sm font-medium text-white disabled:opacity-40"
+            style={{ background: 'var(--accent)' }}
+          >
+            Add card
+          </button>
+        </div>
+      </Card>
 
       <Card>
         <h2 className="font-semibold mb-1" style={{ color: 'var(--text)' }}>

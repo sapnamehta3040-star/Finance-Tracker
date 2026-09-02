@@ -7,7 +7,10 @@ export interface CardRoutingRule {
   reasoning: string;
 }
 
-// Your spend-routing strategy: which card to use per category, per the 2026-07-17 analysis.
+// Your spend-routing strategy: which card to use per category. Updated 2026-09-01 —
+// down to Bilt + CSR after cancelling United Explorer and Costco. Uber and shopping are
+// still weak (1x on CSR) — a flat-rate no-fee card (e.g. Wells Fargo Active Cash, 2%
+// everywhere) was suggested to fill that gap; update this file once you actually get one.
 export const CARD_ROUTING: Partial<Record<SpendCategory, CardRoutingRule>> = {
   housing: {
     cardId: 'bilt',
@@ -19,7 +22,7 @@ export const CARD_ROUTING: Partial<Record<SpendCategory, CardRoutingRule>> = {
     cardId: 'sapphire_reserve',
     cardName: 'Chase Sapphire Reserve',
     earnRate: '5x pts on Lyft + $10/mo credit',
-    reasoning: 'Route Lyft rides here — 5x through Sep 2027 plus the monthly credit. Uber rides earn only 1x (no better option in your wallet since you passed on US Bank Cash+).',
+    reasoning: 'Route Lyft rides here — 5x through Sep 2027 plus the monthly credit. Uber rides earn only 1x — this is your weakest category right now; a flat-rate 2% card would fix it.',
   },
   dining_out: {
     cardId: 'sapphire_reserve',
@@ -43,7 +46,7 @@ export const CARD_ROUTING: Partial<Record<SpendCategory, CardRoutingRule>> = {
     cardId: 'sapphire_reserve',
     cardName: 'Chase Sapphire Reserve',
     earnRate: '4x direct / 8x via Chase Travel portal',
-    reasoning: 'Book non-United flights direct with the airline for 4x (plus separately credit airline miles); use the Chase Travel portal for hotels/cars for 8x. United-operated flights go on your United Explorer instead for the free bag + status credit.',
+    reasoning: 'Book flights direct with the airline for 4x (plus separately credit airline miles); use the Chase Travel portal for hotels/cars (including Airbnb-alternative bookings) for 8x. No United Explorer anymore, so all flights route here regardless of airline.',
   },
   events: {
     cardId: 'sapphire_reserve',
@@ -61,13 +64,13 @@ export const CARD_ROUTING: Partial<Record<SpendCategory, CardRoutingRule>> = {
     cardId: 'sapphire_reserve',
     cardName: 'Chase Sapphire Reserve',
     earnRate: '1x pts',
-    reasoning: 'No bonus category available without adding a fee-free card like US Bank Cash+ (5%) — you\'ve opted not to add one, so this stays a low-value catch-all spend.',
+    reasoning: 'No bonus category available on CSR — a flat-rate 2% card would also lift this from 1x, same as Uber and shopping.',
   },
   shopping: {
     cardId: 'sapphire_reserve',
     cardName: 'Chase Sapphire Reserve',
     earnRate: '1x pts',
-    reasoning: 'Default catch-all.',
+    reasoning: 'Default catch-all — another weak category, same fix as Uber (flat-rate 2% card).',
   },
   utilities: {
     cardId: 'sapphire_reserve',

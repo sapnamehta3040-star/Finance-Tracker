@@ -42,11 +42,10 @@ export const SEED_FIRE_PROFILE: FireProfile = {
   includeIlliquidInFireNumber: true,
 };
 
-// Final wallet per your credit card strategy analysis (2026-07-17): CSR as primary,
-// Bilt for rent, United Explorer downgraded from Club Infinite. Southwest and Bonvoy cut —
-// confirmed by 16 months of transaction data showing near-zero use. Costco kept per your
-// call (low priority, $0 fee, use only for actual Costco warehouse purchases).
-// Verify exact credit amounts/terms yourself periodically — card terms change.
+// Wallet as of 2026-09-01: you cancelled United Explorer and Costco Anywhere Visa (down to
+// 2 cards after finding 5 overwhelming). Bilt now carries rent + all subscriptions
+// (no-thinking recurring spend); CSR carries everything else. Verify exact credit
+// amounts/terms yourself periodically — card terms change.
 export const SEED_CREDIT_CARDS: CreditCard[] = [
   {
     id: 'sapphire_reserve',
@@ -65,17 +64,6 @@ export const SEED_CREDIT_CARDS: CreditCard[] = [
     ],
   },
   {
-    id: 'united_explorer',
-    name: 'United Explorer',
-    annualFee: 95,
-    benefits: [
-      { id: 'ue_checked_bag', name: 'Free first checked bag (you + 1 companion)', value: 0, frequency: 'per_use', notes: 'Worth ~$35/flight each way.' },
-      { id: 'ue_club_passes', name: 'United Club one-time passes (2/yr)', value: 0, frequency: 'annual' },
-      { id: 'ue_pqp', name: 'PQP credit toward Premier Silver status', value: 0, frequency: 'annual' },
-      { id: 'ue_global_entry', name: 'Global Entry / TSA PreCheck credit', value: 120, frequency: 'every_4_years' },
-    ],
-  },
-  {
     id: 'bilt',
     name: 'Bilt Mastercard',
     annualFee: 0,
@@ -83,17 +71,6 @@ export const SEED_CREDIT_CARDS: CreditCard[] = [
       { id: 'bilt_no_rent_fee', name: 'Rent payment with no transaction fee (1x/month)', value: 0, frequency: 'monthly', notes: 'Only card in your wallet that earns points on rent at all.' },
       { id: 'bilt_rent_day', name: 'Bilt Rent Day bonus points (1st of month)', value: 0, frequency: 'monthly' },
       { id: 'bilt_transfer', name: 'Points transfer 1:1 into the same ecosystem as CSR (United, Hyatt, AA)', value: 0, frequency: 'per_use' },
-    ],
-  },
-  {
-    id: 'costco_anywhere_visa',
-    name: 'Costco Anywhere Visa (Citi)',
-    annualFee: 0,
-    benefits: [
-      { id: 'costco_gas', name: '4% cash back on gas', value: 0, frequency: 'monthly', notes: 'Low priority — you have no car.' },
-      { id: 'costco_restaurant_travel', name: '3% back on restaurants & travel', value: 0, frequency: 'monthly', notes: 'CSR out-earns this everywhere except at Costco itself.' },
-      { id: 'costco_warehouse', name: '2% back at Costco/costco.com', value: 0, frequency: 'monthly' },
-      { id: 'costco_annual_certificate', name: 'Annual reward certificate (redeemable at Costco)', value: 0, frequency: 'annual' },
     ],
   },
 ];
